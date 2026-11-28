@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#170b26">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leonida">
+<title>Guia Leonida</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Guia Leonida — tema original inspirado na estética de Vice City:
+   céu de pôr do sol rosa e laranja, sol listrado, mar teal, palmeiras em silhueta e neon.
+   Tipografia: Anton (títulos condensados), Yellowtail (letreiro neon), Inter (texto). */
+:root{--bg:#170b26;--bg2:#21102f;--card:#2a1540;--card2:#331a4d;--ink:#fff4ea;--mute:#cfb3cf;--line:#432667;
+--pink:#ff4f9a;--orange:#ff8a3d;--gold:#ffc857;--teal:#22d3c5;--ok:#3ddc97}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip;
+background:radial-gradient(120% 60% at 50% 0%,#2b1040 0%,var(--bg) 60%) fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hero{position:relative;height:clamp(190px,34vw,300px);overflow:hidden;margin-bottom:14px}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,11,38,0) 35%,rgba(23,11,38,.55) 70%,var(--bg) 100%)}
+.ht{position:absolute;left:0;right:0;bottom:12px;z-index:1;max-width:1100px;margin:0 auto;padding:0 16px calc(0px);padding-top:env(safe-area-inset-top)}
+.kick{font:400 26px/1 Yellowtail,'Brush Script MT',cursive;color:var(--gold);text-shadow:0 0 10px rgba(255,200,87,.7),0 0 22px rgba(255,79,154,.55)}
+.ht h2{font:400 clamp(44px,9vw,76px)/.92 Anton,Impact,sans-serif;margin:4px 0 6px;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);text-shadow:3px 3px 0 var(--pink),6px 6px 0 rgba(23,11,38,.6)}
+.ht p{margin:0;color:#ffe6d6;max-width:46ch;font-size:15px;text-shadow:0 1px 6px rgba(23,11,38,.9)}
+h3{font:400 24px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:26px 0 10px;color:var(--ink)}
+h3::after{content:"";display:block;width:54px;height:4px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--pink))}
+p.lead{color:var(--mute);margin:0 0 14px}
+.sub{font-size:13px;color:var(--mute)}
+.search{width:100%;font:16px Inter,sans-serif;padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);min-height:50px}
+.search:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,79,154,.2)}
+.chips,.seg{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+.chips button,.seg button{flex:none;font:600 14px Inter,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:linear-gradient(90deg,var(--orange),var(--pink));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(255,79,154,.35)}
+.seg button{font:400 17px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;padding:12px 0}
+.car{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.ph{aspect-ratio:16/9;position:relative;background:linear-gradient(180deg,#5a2470 0%,#c2417f 55%,#ff8a55 100%);display:grid;place-items:center;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(23,11,38,.75))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .sil{width:62%;fill:#2a0f36;opacity:.85;position:relative;top:14%}
+.ph .cls{position:absolute;left:10px;bottom:10px;z-index:1;background:rgba(23,11,38,.8);border:1px solid rgba(255,200,87,.5);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body small{color:var(--teal);font-weight:600;letter-spacing:.02em}
+.body h4{margin:0;font:400 24px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.real{background:var(--bg2);border-radius:12px;padding:8px 12px;font-size:14px;border-left:4px solid var(--pink)}
+.real span{display:block;font-size:12px;color:var(--mute)}
+.var{font-size:13px;color:var(--mute)}
+.tick{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.tick[aria-pressed=true]{border-color:var(--ok);color:var(--ok);box-shadow:0 0 14px rgba(61,220,151,.25)}
+.tick::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor}
+.tick[aria-pressed=true]::before{background:var(--ok)}
+.imp{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,rgba(255,138,61,.18),rgba(255,79,154,.18));border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px}
+.imp strong{display:block;font:400 18px Anton,Impact,sans-serif;text-transform:uppercase}
+.imp span{font-size:13px;color:var(--mute)}
+.imp .tick::before{display:none}
+.imp.done{display:none}
+.meter{background:var(--card);border-radius:18px;padding:14px;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:8.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:12px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink));border-radius:999px;box-shadow:0 0 10px rgba(255,79,154,.5)}
+.row b{text-align:right;color:var(--mute);font-weight:600;font-size:12px}
+.list{list-style:none;margin:0;padding:0}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
+.list li strong{display:block}
+.list li em{font-style:normal;color:var(--mute);font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{background:var(--card2);border-radius:14px;padding:8px 12px;font-size:14px;border:1px solid var(--line)}
+.pills span i{font-style:normal;color:var(--mute);font-size:12px;display:block}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:end;margin:6px 0 4px}
+.ladder div{border-radius:12px 12px 0 0;font:400 12px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;padding:7px 4px;text-align:center;letter-spacing:.02em}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;border-left:6px solid}
+.prof h4{margin:0 0 2px;font:400 22px Anton,Impact,sans-serif;text-transform:uppercase}
+.prof dl{margin:8px 0 0;display:grid;gap:6px;font-size:14px}.prof dt{color:var(--mute);font-size:12px;font-weight:600}.prof dd{margin:0}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--gold),var(--pink))}
+.wcard .k{font-size:12px;color:var(--mute);font-weight:600}
+.wcard h4{margin:4px 0;font:400 24px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--gold)}
+.wcard p{margin:0;font-size:14px}
+.wcard .alt{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--mute)}
+.loc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.loc .t{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;display:inline-block;margin-bottom:4px}
+.loc strong{display:block}
+.loc p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.loc .tick{margin:0}
+.region{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 6px;padding:10px 14px;border-radius:16px;background:linear-gradient(90deg,#3b1a5c,#b2367d 60%,#ff6f59)}
+.region h3{margin:0;font:400 28px/1 Yellowtail,'Brush Script MT',cursive;text-transform:none;letter-spacing:0;color:#fff;text-shadow:0 0 10px rgba(255,200,87,.6)}
+.region h3::after{display:none}
+.region span{color:#fff;font-size:13px;font-weight:600;white-space:nowrap;background:rgba(23,11,38,.45);border-radius:999px;padding:2px 10px}
+.progress{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:16px;flex-wrap:wrap}
+.progress div{flex:1 1 120px}.progress b{display:block;font:400 30px Anton,Impact,sans-serif;color:var(--gold)}
+.note{color:var(--mute);font-size:13px;margin:22px 0}
+a{color:var(--gold)}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(19,9,31,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:2px solid transparent;border-image:linear-gradient(90deg,var(--teal),var(--gold),var(--pink)) 1}
+nav.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;color:var(--mute);text-decoration:none;font:600 11px Inter,sans-serif;border-radius:14px}
+nav.tabbar a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabbar a[aria-current=true]{color:var(--pink)}
+nav.tabbar a[aria-current=true] svg{filter:drop-shadow(0 0 6px rgba(255,79,154,.9))}
+section[hidden]{display:none}
+@media(min-width:900px){nav.tabbar{max-width:560px;margin:0 auto 12px;border-radius:22px;border:1px solid var(--line);border-image:none}}
+@media(prefers-reduced-motion:no-preference){.car,.wcard,.loc{transition:transform .15s}.car:active{transform:scale(.985)}}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:11;display:none;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(90deg,#ff8a3d,#ff4f9a);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:520px;margin:0 auto}
+.inst.show{display:flex}.inst img{width:44px;height:44px;border-radius:12px}.inst div{flex:1}.inst strong{display:block;font:400 19px Anton,Impact,sans-serif;text-transform:uppercase}.inst span{font-size:13px}
+.inst button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#170b26;color:#fff;font:600 15px Inter,sans-serif}.inst .x{background:transparent;padding:0 8px;font-size:20px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="palm" viewBox="0 0 120 200"><path d="M58 200C60 160 64 120 74 70h6c-8 50-12 90-12 130z"/><path d="M77 68C60 50 35 48 10 62c25-6 46-2 67 10z"/><path d="M77 68C62 40 44 28 20 26c24 10 40 24 56 46z"/><path d="M77 68c5-28 19-44 41-48-20 14-32 30-39 52z"/><path d="M77 68c19-12 35-10 43 6-16-8-28-8-41-2z"/><path d="M77 68c-1-22-7-40-17-54 14 14 20 32 19 56z"/><path d="M77 68c11 6 19 22 21 36-8-14-14-24-22-32z"/><path d="M77 68c-13 8-23 24-27 38 8-14 16-26 28-34z"/></symbol>
+<symbol id="carsil" viewBox="0 0 120 40"><path d="M6 30c0-6 4-8 12-9l16-2c8-7 18-10 32-10s24 4 32 10l10 2c6 1 8 5 8 9z"/><circle cx="30" cy="31" r="7"/><circle cx="92" cy="31" r="7"/></symbol>
+</defs></svg>
+
+<section id="carros"><div class="hero" data-h="carros" data-t="Garagem" data-s="Nome no jogo, carro real e foto. Marque os que você já tem."></div><div class="wrap">
+  <input class="search" id="q" type="search" placeholder="Buscar: Lamborghini, Mustang, Emerus..." aria-label="Buscar carro">
+  <div class="chips" id="cf"></div>
+  <div class="sub" id="cc"></div>
+  <div class="imp" id="imp"><div><strong>Fotos dos carros</strong><span id="impS">Ainda não carregadas neste aparelho.</span></div><label class="tick" style="margin:0;cursor:pointer">Carregar arquivo<input id="impF" type="file" accept=".json,application/json" hidden></label></div>
+  <div class="grid" id="cg"></div>
+  <p class="note">As fotos vêm do arquivo leonida-imagens.json (baixado da GTABase). Carregue uma vez em cada aparelho: elas ficam guardadas e funcionam sem internet.</p>
+</div></section>
+
+<section id="tunagem" hidden><div class="hero" data-h="tunagem" data-t="Tunagem" data-s="O que priorizar na mod shop para cada uso."></div><div class="wrap">
+  <div class="seg" id="ts"></div><div id="to"></div>
+  <p class="note">As barras são prioridade sugerida, não números do jogo. Nenhuma oficina deixa você entrar com a polícia atrás, e mais peças liberam com a história.</p>
+</div></section>
+
+<section id="perfis" hidden><div class="hero" data-h="perfis" data-t="Perfis" data-s="Jason e Lucia têm perfis separados. Só o último não tem volta."></div><div class="wrap">
+  <div class="ladder" id="pl"></div><div id="pp"></div>
+  <h3>Para manter o Profissional nos assaltos</h3>
+  <ul class="list">
+    <li>Ameace sem machucar e assalte sem disparar o alarme.</li>
+    <li>Destrua as fitas das câmeras. A Snap Gun, do Capítulo 3, abre as salas dos fundos.</li>
+    <li>Se precisar atirar: pernas e ombros. Tiro na cabeça puxa para o Violento.</li>
+    <li>Derrubadas furtivas aumentam seu Foco máximo no Profissional e no Endurecido.</li>
+    <li>Perfil mexe nos finais. Antes de chegar perto do Psicopata, faça um save manual.</li>
+  </ul>
+  <p class="note">Para ver o perfil: no mapa, L1 para a aba Jason e Lucia; na rua, segure Direita no direcional.</p>
+</div></section>
+
+<section id="armas" hidden><div class="hero" data-h="armas" data-t="Arsenal" data-s="A melhor de cada classe, kits e o que comprar primeiro."></div><div class="wrap">
+  <div class="grid" id="wb"></div>
+  <h3>Comprar primeiro</h3><ol class="list" id="wbuy" style="padding:0"></ol>
+  <h3>Kits</h3><div id="wk"></div>
+  <h3>Regras</h3>
+  <ul class="list">
+    <li><strong>Duas curtas e duas longas</strong><em>O resto fica no porta-malas ou no armário de armas da garagem.</em></li>
+    <li><strong>Acessórios que valem</strong><em>Silenciador, pente estendido e tambor.</em></li>
+    <li><strong>Armas únicas (ícone dourado)</strong><em>Valem para Jason e Lucia e não aceitam modificação. Locais na aba Mapa.</em></li>
+    <li><strong>Para os 100%</strong><em>Encontrar 50 das 66 armas padrão: 53 de fogo, 9 de corpo a corpo e 4 explosivos.</em></li>
+  </ul>
+  <p class="note">A Rockstar ainda não publicou números de dano; as escolhas vêm principalmente do guia da Beat Cop.</p>
+</div></section>
+
+<section id="mapa" hidden><div class="hero" data-h="mapa" data-t="Achados" data-s="Cofres, armas únicas e carros por região. Toque para marcar."></div><div class="wrap">
+  <div class="progress" id="mp"></div>
+  <div class="chips" id="mf"></div>
+  <div id="ml"></div>
+  <p class="note">Para ver o ponto exato, abra o <a href="https://www.ign.com/maps/gta-6/leonida">mapa interativo da IGN</a> e busque pelo nome do local. Fontes: IGN, GTABase, GamesFuze, NoobFeed, PowerPyx (consultados em 28/11/2026).</p>
+</div></section>
+
+<div class="inst" id="inst" role="dialog" aria-label="Instalar app"><img src="icon-192.png" alt=""><div><strong>Instalar Guia Leonida</strong><span id="instTxt">Fica na tela inicial e abre sem internet.</span></div><button id="instBtn" type="button">Instalar</button><button class="x" id="instX" type="button" aria-label="Fechar">×</button></div>
+<nav class="tabbar" id="tabbar" aria-label="Seções">
+  <a href="#carros" data-t="carros"><svg viewBox="0 0 24 24"><path d="M3 13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4h-2"/><path d="M5 17H3v-4h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>Carros</a>
+  <a href="#tunagem" data-t="tunagem"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Tunagem</a>
+  <a href="#perfis" data-t="perfis"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Perfis</a>
+  <a href="#armas" data-t="armas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Armas</a>
+  <a href="#mapa" data-t="mapa"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
+</nav>
+
+<script>
+{
+const B='https://www.gtabase.com/images/gta-6/vehicles/';
+const OFF='';
+const AV='https://www.gtabase.com/images/jch-optimize/ng/';
+const D=[
+['Super','Progen','Emerus','McLaren Senna',B+'super/resized/emerus_192x108.jpg','Black Widow, Seaspray, Honeycomb, Purple Drank, Royal Ruby'],
+['Super','Pegassi','Vitello','Lamborghini Aventador',B+'super/resized/vitello_192x108.jpg',"Dante's, Splattered, Lipgloss"],
+['Super','Truffade','Thrax','Bugatti Divo e Italdesign Zerouno',B+'super/resized/truffade-thrax_192x108.jpg',"Andrew Node's"],
+['Super','Grotti','Itali RSX','Ferrari SF90 Stradale',B+'super/resized/itali-rsx_192x108.jpg','Status, Dolce Vita'],
+['Super','Piccia','Furia','Pininfarina Battista',B+'super/resized/furia_192x108.jpg','Dragon Gate, Big Cat'],
+['Super','Granforma','Zorrusso','Italdesign Zerouno',B+'super/resized/zorrusso_192x108.jpg','Tsunami'],
+['Super','Pegassi','Tempesta','Lamborghini Huracán / Centenario e o Lotus Esprit proposto em 2015',B+'super/resized/pegassi-tempesta_192x108.jpg',"Mojito, Raul's, Gold Rush, Valiant (polícia)"],
+['Super','Pegassi',"Infernus '96",'Lamborghini Diablo, Cizeta V16T e Ferrari Testarossa',B+'super/resized/pegassi-infernus-classic_192x108.jpg','Gold Rope'],
+['Super','Grotti',"Cheetah '95",'Ferrari Testarossa e 512 BB',B+'super/resized/grotti-cheetah-classic_192x108.jpg','1010, Preziosa'],
+['Esportivos','Pfister','Comet S2','Porsche 911 Turbo S Cabriolet',B+'sports/resized/comet-s2_192x108.jpg','Gentrifier'],
+['Esportivos','Pfister',"Comet '88",'Porsche 911 930 (estilo Rauh-Welt)',B+'sports/resized/comet-88_192x108.jpg','Class Act, Buttermilk'],
+['Esportivos','Invetero','Coquette D10','Chevrolet Corvette C8',B+'sports/resized/coquette-d10_192x108.jpg','Vice Vinyl, Enforcer'],
+['Esportivos','Invetero','Coquette','Chevrolet Corvette C7 (Stingray 2014)',B+'sports/resized/invetero-coquette_192x108.jpg',''],
+['Esportivos','Declasse',"Mamba GT '64",'Shelby Daytona Coupe',B+'sports/resized/mamba-gt-64_192x108.jpg','Endurance'],
+['Esportivos','Pfister','Growler','Porsche 718 Cayman',B+'sports/resized/growler_192x108.jpg',"Hornet, Bubblegum, Vanessa's"],
+['Esportivos','Pfister','Neon','Porsche Taycan, com traços do 918 Spyder, Panamera e 911',B+'sports/resized/pfister-neon_192x108.jpg',''],
+['Esportivos','Reynolds','Kit Car','Kellison J4',AV+'images_gta-6_vehicles_temp_unknown_resized_kellison-j4__192x108.avif','Revival'],
+['Esportivos','Grotti','Carbonizzare','Ferrari 458 Italia e 612 Scaglietti, Nissan GT-R, traseira de V12 Zagato',B+'sports/resized/grotti-carbonizzare_192x108.jpg',''],
+['Esportivos','Bravado','Banshee','Dodge Viper',B+'sports/resized/bravado-banshee_192x108.jpg','DriveShaft'],
+['Esportivos','Benefactor','Schafter V12','Brabus E V12',B+'sports/resized/benefactor-schafter-v12_192x108.jpg',''],
+['Esportivos','Emperor','Sultan','Lexus IS, Mitsubishi Lancer Evo VI e Subaru Impreza',B+'sports/resized/karin-sultan_192x108.jpg',"Moses'"],
+['Esportivos','Übermacht',"Sentinel '85",'BMW M3 E30',B+'sports/resized/sentinel-85_192x108.jpg',''],
+['Esportivos','Annis',"Elegy '90",'Nissan Skyline GT-R',B+'temp/resized/venturas-blvd-elegy-90_192x109.jpg','Venturas BLVD'],
+['Muscle','Bravado','Gauntlet Hellfire','Dodge Challenger Demon 2018, com traços de Camaro e Mustang',B+'muscle/resized/gauntlet-hellfire_192x108.jpg',"Devil's Rope, Copperheads"],
+['Muscle','Bravado',"Gauntlet Custom '69",'Dodge Challenger (1ª geração)',B+'muscle/resized/gauntlet-custom-69_192x108.jpg','Revenant, DriveShaft, Bullion'],
+['Muscle','Declasse','Vigero ZX Convertible','Chevrolet Camaro (6ª geração)',B+'muscle/resized/vigero-zx-convertible_192x108.jpg','Twinstripe'],
+['Muscle','Vapid','Dominator GT','Ford Mustang Conversível 2018–2023',B+'muscle/resized/dominator-gt_192x108.jpg',''],
+['Muscle','Vapid','Dominator ASP','Ford Mustang SVT Cobra R (New Edge)',B+'muscle/resized/dominator-asp_192x108.jpg','Murica, Darkling, Kinetic'],
+['Muscle','Vapid','Dominator','Ford Mustang',B+'muscle/resized/vapid-dominator_192x108.jpg','Firebug'],
+['Muscle','Vapid',"Dominator '65",'Ford Mustang (1ª geração)',B+'muscle/resized/dominator-65_192x108.jpg','Anarchist'],
+['Muscle','Classique',"Stallion '68",'Oldsmobile Cutlass 1968–71 e Plymouth Hemi Barracuda 1970',B+'muscle/resized/stallion-68_192x108.jpg','Rampant, Emancipator, Apocalypse'],
+['Muscle','Imponte',"Phoenix '77",'Pontiac Firebird e Chevrolet Camaro (2ª geração)',B+'muscle/resized/phoenix-77_192x108.jpg',"Bloodbath, Soaring, Blazin'"],
+['Muscle','Declasse',"Picador '72",'Chevrolet El Camino',B+'muscle/resized/picador-72_192x108.jpg',"Caliente, Battler, Seafoam, Trippin'"],
+['Muscle','Dundreary',"Chino '65",'Lincoln Continental e Chrysler Imperial 1965, Ford Thunderbird anos 70',B+'muscle/resized/chino-65_192x108.jpg',"Sal's, Cherry Bomb, Beast"],
+['Muscle','Invetero',"Coquette '64",'Chevrolet Corvette C2',B+'muscle/resized/coquette-64_192x108.jpg',"Spiderweb, Oubliette, Raul's"],
+['Muscle','Albany',"Hermes '50",'Mercury Eight 1949',B+'muscle/resized/hermes-50_192x108.jpg','Cuban'],
+['Muscle','Albany',"Buccaneer '65",'Ford Fairlane e Buick Riviera',B+'muscle/resized/buccaneer-65_192x108.jpg','Verdant'],
+['Muscle','Declasse',"Vamos '74",'Chevrolet Nova',B+'muscle/resized/vamos-74_192x108.jpg',"Martha's"],
+['Muscle','Vapid',"Ganado '70",'Ford Ranchero 1970 e Mercury Cougar 1969–70',B+'muscle/resized/ganado_192x108.jpg','Citrus, Smush!'],
+['Muscle','Schyster',"Deviant '72",'AMC Javelin 1972',AV+'igallery_gta-6-screens_resized_ultimateedition-wyman-car-collection-06-1080__192x108.avif','Born Free'],
+['Muscle','Albany',"Manana '77",'Buick LeSabre e Cadillac Eldorado',B+'muscle/resized/manana-77_192x108.jpg','Teniente, Cereza'],
+['Muscle','Sirius',"Transgressor '67",'Mercury Cougar 1970',AV+'igallery_gta-6-screens_resized_ultimateedition-wyman-car-collection-02-1080__192x108.avif','Axanthic'],
+['Muscle','Albany',"DeVanity '59",'Cadillac Eldorado 1959',B+'muscle/resized/devanity-59_192x108.jpg','DriveShaft, Cotton Candy'],
+['Muscle','Declasse',"Tulip '72",'Chevrolet Chevelle Malibu e Oldsmobile Cutlass Supreme 1972',B+'muscle/resized/tulip-72_192x108.jpg',''],
+['Muscle','Declasse',"Tulip M-100 '78",'Chevrolet Malibu (4ª geração)',B+'muscle/resized/tulip-m-100-78_192x108.jpg','Pink Gin'],
+['Muscle','Vapid',"Slamvan '56",'Ford F-Series anos 50 em estilo rat rod',B+'muscle/resized/slamvan-56_192x108.jpg',"Rocket, Grady's"],
+['Muscle','Declasse',"Yosemite '67",'Chevrolet C10',B+'muscle/resized/yosemite-67_192x108.jpg','Mountain'],
+['Muscle','Vapid',"Stanier '55",'Ford Fairlane Club Sedan 1956',AV+'igallery_gta-6-screens_resized_vintage-vicecitypack-vapid-stanier-01-468__192x108.avif',''],
+['Sedãs','Ocelot','Jugular','Jaguar XE SV Project 8',B+'sedans/resized/jugular_192x108.jpg','Bloodless'],
+['Sedãs','Benefactor','Schafter S','Mercedes-Benz Classe C (W205)',B+'sedans/resized/schafter-s_192x108.jpg','Nightlight, Lagoon'],
+['Sedãs','Coil','Raiden','Tesla Model S',B+'sedans/resized/coil-raiden_192x108.jpg',''],
+['Sedãs','Albany','V-STR','Cadillac CTS-V 2019',B+'sedans/resized/v-str_192x108.jpg',''],
+['Sedãs','Bravado',"Buffalo '19",'Dodge Charger 2015',B+'sedans/resized/buffalo-stx_192x108.jpg',''],
+['Sedãs','Bravado',"Buffalo '07",'Dodge Charger',B+'sedans/resized/buffalo-07_192x108.jpg',''],
+['Sedãs','Schyster','PMP 700','Chrysler 300 (2ª geração)',B+'sedans/resized/pmp-700_192x108.jpg',''],
+['Sedãs','Obey','Tailgater S','Audi RS3 Sedan',B+'sedans/resized/tailgater-s_192x108.jpg',''],
+['Sedãs','Obey','Animus','Audi RS7 (2ª geração)',B+'sedans/resized/animus_192x108.jpg',''],
+['Sedãs','Dinka','Sugoi','Honda Civic Type R (FK8)',B+'sedans/resized/sugoi_192x108.jpg',''],
+['Sedãs','Dinka','Chavos XS','Honda Accord (10ª geração)',B+'sedans/resized/chavos-xs_192x108.jpg','DIY'],
+['Sedãs','Vapid','Lowline','Ford Taurus 2013–2019',B+'sedans/resized/ford-taurus_192x108.jpg',''],
+['Sedãs','Vapid','Stanier G2','Ford Crown Victoria',B+'sedans/resized/stanier-g2_192x108.jpg',''],
+['Sedãs','Vapid',"Stanier '98",'Ford Crown Victoria',B+'sedans/resized/stanier-98_192x108.jpg','Peppermint'],
+['Sedãs','Karin','Intruder','Infiniti Q45 / I30',B+'sedans/resized/karin-intruder_192x108.jpg',''],
+['Sedãs','Karin',"Feroci '98",'Lexus GS 300 (1ª geração)',B+'sedans/resized/feroci-98_192x108.jpg',''],
+['Sedãs','Karin','Asterope GZ','Toyota Camry (XV30)',B+'sedans/resized/asterope-gz_192x108.jpg',''],
+['Sedãs','Declasse',"Impaler '20",'Chevrolet Impala (10ª geração)',B+'sedans/resized/impaler-20_192x108.jpg',''],
+['Sedãs','Declasse',"Impaler SZ '95",'Chevrolet Impala SS 1994–96',B+'sedans/resized/impaler-sz-95_192x108.jpg',''],
+['Sedãs','Declasse',"Impaler '80",'Chevrolet Impala (6ª geração)',B+'sedans/resized/impaler-lx_192x108.jpg',''],
+['Sedãs','Declasse',"Parkland '71",'Buick Estate 1971–76',B+'sedans/resized/parkland-71_192x108.jpg','Ghosts Exposed'],
+['Sedãs','Willard','Transient','Buick Regal (6ª geração)',B+'sedans/resized/transient_192x108.jpg',''],
+['Sedãs','Willard',"Grouse '92",'Buick Skylark (6ª geração)',B+'sedans/resized/grouse-92_192x108.jpg','Getaway, Thirsty'],
+['Sedãs','BF','Greta','Volkswagen Jetta',B+'sedans/resized/greta_192x108.jpg',''],
+['Sedãs','Bravado','Bogan','Chrysler Sebring e Dodge Stratus (2ª geração)',B+'sedans/resized/bogan_192x108.jpg',''],
+['Sedãs','Albany','Primo','Pontiac Bonneville do fim dos anos 80',B+'sedans/resized/albany-primo_192x108.jpg',''],
+['Sedãs','Albany',"Emperor '85",'Cadillac Sedan de Ville 1977–80 e Brougham 1986–90',B+'sedans/resized/emperor-85_192x108.jpg','Sunrise'],
+['Sedãs','Sirius',"Sungrazer '61",'Mercury Comet 1960–61',B+'sedans/resized/sungrazer-61_192x108.jpg','Springtime, Holdout'],
+['Sedãs','Schyster',"Woodland '85",'Chrysler LeBaron Town & Country (perua, 1986–88)',B+'sedans/resized/woodland-85_192x108.jpg','Flower Child'],
+['SUVs','Pegassi','Toros','Lamborghini Urus, com traços do Aventador e Audi Q8',B+'suvs/resized/toros_192x108.jpg','Charred, Lustrous'],
+['SUVs','Benefactor','Dubsta','Mercedes-Benz Classe G',B+'suvs/resized/benefactor-dubsta_192x108.jpg',"Freddie's, Fatstaks, Red Queen, Gilded"],
+['SUVs','Buckingham','Jubilee','Rolls-Royce Cullinan',B+'suvs/resized/jubilee_192x108.jpg','Diamond, Princess'],
+['SUVs','Pfister','Astron','Porsche Macan',B+'suvs/resized/astron_192x108.jpg','Pink Licorice'],
+['SUVs','Gallivanter','Baller','Range Rover Evoque / Range Rover Sport',B+'suvs/resized/baller_192x108.jpg','Pink Sunset'],
+['SUVs','Gallivanter','Baller ST-D','Range Rover (5ª geração, L460)',B+'suvs/resized/baller-st-d_192x108.jpg','Big Shot'],
+['SUVs','Übermacht','Rebla GTS','BMW X5 (4ª geração)',B+'suvs/resized/rebla-gts_192x108.jpg',''],
+['SUVs','Benefactor','XLS','Mercedes-Benz Classe GL e BMW X5',B+'suvs/resized/xls_192x108.jpg',''],
+['SUVs','Albany','Cavalcade XL','Cadillac Escalade-V 2023',B+'suvs/resized/cavalcade-xl_192x108.jpg','Booty Bang, Narcos'],
+['SUVs','Dundreary','Landstalker XL','Lincoln Navigator (4ª geração)',B+'suvs/resized/landstalker-xl_192x108.jpg',''],
+['SUVs','Vapid','Aleutian','Ford Expedition (4ª geração)',B+'suvs/resized/aleutian_192x108.jpg',''],
+['SUVs','Vapid','Montagne','Ford Explorer (6ª geração)',B+'suvs/resized/ford-explorer-6th-gen_192x108.jpg',''],
+['SUVs','Vapid','Montagne XL','Ford Explorer (2ª geração)',B+'suvs/resized/montagne-xl_192x108.jpg',''],
+['SUVs','Vapid',"Riata '70",'Ford Bronco (1ª geração)',AV+'igallery_gta-6-screens_resized_ultimateedition-wyman-car-collection-03-468__192x108.avif','Survivor'],
+['SUVs','Bravado','Gresley XT','Dodge Durango (3ª geração)',B+'suvs/resized/gresley-xt_192x108.jpg',''],
+['SUVs','Bravado','Dorado','Dodge Durango (1ª geração)',B+'suvs/resized/dorado_192x108.jpg','Allegiance'],
+['SUVs','Canis','Kamacho','Jeep Crew Chief 715 (conceito)',B+'suvs/resized/kamacho_192x108.jpg','Black Moth, Gunrunner'],
+['SUVs','Canis','Mesa','Jeep Wrangler',B+'suvs/resized/canis-mesa_192x108.jpg',''],
+['SUVs','Canis',"Crawler '82",'Jeep Scrambler (CJ-8)',B+'suvs/resized/crawler-82_192x108.jpg',"Nancy's"],
+['SUVs','Declasse','Granger','Chevrolet Suburban',B+'suvs/resized/declasse-granger_192x108.jpg',''],
+['SUVs','Declasse','Granger 3600LX','Chevrolet Suburban 2015–2020',B+'suvs/resized/granger-3600lx_192x108.jpg',''],
+['SUVs','Karin','Allander','Toyota RAV4 (5ª geração)',B+'suvs/resized/allander_192x108.jpg',''],
+['SUVs','Annis',"Hellion '95",'Nissan Patrol Safari Y60 e Jeep Cherokee (XJ)',B+'suvs/resized/hellion-95_192x108.jpg',''],
+['Off-road','Karin',"Rebel '84",'Toyota Hilux',OFF,''],
+['Off-road','BF',"Injection '73",'Volkswagen "Baja Bug"',OFF,'Sludge Wraith'],
+['Off-road','Vapid',"Dominator Buggy '67",'Ford Mustang (1ª geração) com suspensão elevada',OFF,"Wyman's"],
+['Off-road','Mer-Can','Outlaw','Can-Am Maverick X3 Turbo',OFF,'Love Buggy'],
+['Off-road','Mer-Can','Blast','Polaris Ranger',OFF,''],
+['Off-road','Dinka','Verus','Polaris Sportsman (quadriciclo)',OFF,''],
+['Off-road','Bravado',"Bison 900 '95 Monster",'Dodge Ram (2ª geração) em versão monster truck',OFF,''],
+['Off-road','Vapid','Marshall','Ford Super Duty (4ª geração)',OFF,'DriveShaft, Venomous, Beer Monster'],
+['Off-road','HVY','Wastelander','Mongo, de Velozes e Furiosos',OFF,''],
+['Off-road','','Swamp Blaster','Palm Beach Swamp Buggy',OFF,'']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let store={};try{store=JSON.parse(localStorage.getItem('leonida')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('leonida',JSON.stringify(store))}catch(e){}};
+const has=k=>!!store[k];
+const toggle=k=>{store[k]=!store[k];if(!store[k])delete store[k];save()};
+
+/* ---------- Carros ---------- */
+let cat='Todos';
+const cf=document.getElementById('cf'),cg=document.getElementById('cg'),q=document.getElementById('q'),cc=document.getElementById('cc');
+const CATS=['Todos','Tenho',...new Set(D.map(d=>d[0]))];
+const ck=d=>'car:'+d[1]+' '+d[2];
+const ik=d=>d[4]?d[4].replace(B,'B:').replace(AV,'A:'):'O:'+d[1]+'|'+d[2];
+let IM={};
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('leonida',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const idbGet=async()=>{const db=await idb();return new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get('imgs');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})};
+const idbSet=async v=>{const db=await idb();return new Promise(res=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,'imgs');tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})};
+const impS=document.getElementById('impS');
+const setIM=(o,saved)=>{const c={};for(const [k,v] of Object.entries(o||{}))if(typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v))c[k]=v;IM=c;const n=D.filter(d=>IM[ik(d)]).length;impS.textContent=n?`${n} fotos carregadas${saved===false?' (só nesta sessão)':''}.`:'Ainda não carregadas neste aparelho.';document.getElementById('imp').classList.toggle('done',n>0&&saved!==false);renderCars()};
+document.getElementById('impF').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());let ok=true;try{ok=await idbSet(o)}catch(_){ok=false}setIM(o,ok)}catch(err){impS.textContent='Não consegui ler esse arquivo. Use o leonida-imagens.json.'}});
+idbGet().then(o=>{if(o)setIM(o)}).catch(()=>{});
+const carCard=d=>`<article class="car"><div class="ph">${IM[ik(d)]?`<img loading="lazy" alt="${esc(d[1]+' '+d[2])}" src="${IM[ik(d)]}">`:''}${IM[ik(d)]?'':'<svg class="sil" viewBox="0 0 120 40"><use href="#carsil"/></svg>'}<span class="cls">${esc(d[0])}</span></div>
+<div class="body"><small>${esc(d[1]||'Sem fabricante')}</small><h4>${esc(d[2])}</h4><div class="real"><span>Inspirado em</span>${esc(d[3])}</div>${d[5]?`<div class="var">Versões: ${esc(d[5])}</div>`:''}
+<button class="tick" data-k="${esc(ck(d))}" aria-pressed="${has(ck(d))}">Tenho</button></div></article>`;
+const renderCars=()=>{const t=norm(q.value.trim());const r=D.filter(d=>(cat==='Todos'||(cat==='Tenho'?has(ck(d)):d[0]===cat))&&(!t||norm(d.join(' ')).includes(t)));
+cg.innerHTML=r.map(carCard).join('');cc.textContent=`${r.length} de ${D.length} carros · você tem ${D.filter(d=>has(ck(d))).length}`};
+cf.innerHTML=CATS.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+cf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;for(const x of cf.children)x.setAttribute('aria-pressed',x===b);renderCars()});
+q.addEventListener('input',renderCars);
+cg.addEventListener('click',e=>{const b=e.target.closest('.tick');if(!b)return;toggle(b.dataset.k);b.setAttribute('aria-pressed',has(b.dataset.k));if(cat==='Tenho')renderCars();else cc.textContent=`${cg.children.length} de ${D.length} carros · você tem ${D.filter(d=>has(ck(d))).length}`});
+renderCars();
+
+/* ---------- Tunagem ---------- */
+const STATS=['Velocidade','Aceleração','Asfalto','Fora de estrada','Resistência'],LV=['Baixa','Média','Alta','Máxima'];
+const TU=[
+['Corrida','Volta mais rápida no asfalto. Tudo no motor e na aderência.',[3,3,3,0,1],
+ [['Motor','Ajuste máximo — a primeira compra'],['Admissão','Melhor nível (indução ou carburador)'],['Câmbio','Ajuste máximo'],['Boost','Turbo, supercharger ou nitro, se tiver'],['Suspensão','Rebaixada: melhor no asfalto'],['Aerofólio','Só se melhorar a estabilidade'],['Pneus','Perfil de asfalto'],['Escapamento','Esportivo: ganho pequeno']],
+ [['Grotti Itali RSX','Ferrari SF90'],['Pegassi Tempesta','Lamborghini Huracán'],['Progen Emerus','McLaren Senna'],['Truffade Thrax','Bugatti Divo'],['Pfister Comet S2','Porsche 911 Turbo S'],['Emperor Sultan','Evo / Impreza']]],
+['Assalto','Sair rápido, aguentar batida e não chamar atenção.',[2,3,2,1,3],
+ [['Motor','Ajuste máximo'],['Câmbio','Ajuste máximo'],['Boost','Nitro, se tiver'],['Suspensão','Padrão ou pouco baixa'],['Pintura','Cor comum, sem adesivo'],['Vidros','Filme escuro']],
+ [['Bravado Buffalo','Dodge Charger'],['Emperor Sultan','Evo / Impreza'],['Burrito / Speedo','Van com carga'],['Moto de trilha','Atalhos']]],
+['Passeio','Capota aberta, ronco bonito e visual do seu jeito.',[1,1,2,0,1],
+ [['Pro Builds','Ponto de partida pronto'],['Pintura','Acabamento e livery'],['Suspensão','Rebaixada'],['Rodas','Aro maior'],['Escapamento','Pelo ronco'],['Interior','Bancos, volante, costura']],
+ [['Pfister Comet S2','911 Cabriolet'],['Declasse Vigero ZX','Camaro conversível'],['Vapid Dominator GT','Mustang conversível'],["Albany DeVanity '59",'Eldorado 1959'],['Buckingham Jubilee','Rolls-Royce Cullinan']]],
+['Trilha e lama','Terra, lama e as corridas do Mud Club.',[1,2,0,3,2],
+ [['Suspensão','Elevada'],['Pneus','Banda de trilha'],['Motor','Ajuste máximo'],['Câmbio','Ajuste máximo'],['Boost','Se tiver']],
+ [["Karin Rebel '84",'Toyota Hilux'],["Annis Hellion '95",'Nissan Patrol'],['Canis Mesa','Jeep Wrangler'],["Vapid Riata '70",'Ford Bronco'],['Mer-Can Outlaw','Can-Am Maverick X3']]]];
+const TIPS={Assalto:'Carro de luxo tem GPS rastreador. Deixe um segundo carro e troca de roupa estacionados antes, e troque mascarado.',Corrida:'Para os 100%: vencer 30 das 40 corridas únicas e tirar ouro em 10 dos 13 desafios.','Trilha e lama':'Com a Ultimate Edition, a One-Eyed Willie\'s é a oficina de off-road.',Passeio:'Gaste no carro registrado: é ele que fica com você.'};
+let tu=0;const ts=document.getElementById('ts'),to=document.getElementById('to');
+const renderTu=()=>{const u=TU[tu];for(const [i,b] of [...ts.children].entries())b.setAttribute('aria-pressed',i===tu);
+to.innerHTML=`<p class="lead">${esc(u[1])}</p><div class="meter">${u[2].map((v,i)=>`<div class="row"><span>${STATS[i]}</span><div class="bar"><i style="width:${[12,40,72,100][v]}%"></i></div><b>${LV[v]}</b></div>`).join('')}</div>
+<h3>Peças, na ordem</h3><ul class="list">${u[3].map(p=>`<li><strong>${esc(p[0])}</strong><em>${esc(p[1])}</em></li>`).join('')}</ul>
+<h3>Carros de base</h3><div class="pills">${u[4].map(c=>`<span>${esc(c[0])}<i>${esc(c[1])}</i></span>`).join('')}</div>
+<p class="note">${esc(TIPS[u[0]]||'')}</p>`};
+ts.innerHTML=TU.map((u,i)=>`<button type="button" data-i="${i}">${esc(u[0])}</button>`).join('');
+ts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tu=+b.dataset.i;renderTu()});renderTu();
+
+/* ---------- Perfis ---------- */
+const PF=[['Profissional','#19c3bc','Furtivo, sem violência, destrói provas, foge limpo.','Derrubadas furtivas aumentam o Foco máximo.','Normal'],
+['Endurecido','#3a9bd5','Usa força sem matar: tiros em pernas e ombros.','Derrubadas furtivas aumentam o Foco máximo.','Normal'],
+['Violento','#ff8a3d','Tiros na cabeça, terminar caídos, matar civis e policiais.','Tiros na cabeça aumentam o Foco máximo.','Normal'],
+['Psicopata','#ff3d7f','Matar animais domésticos, massacres, passar por cima de túmulos.','Tiros na cabeça aumentam o Foco máximo.','Atira sem aviso; não dá para se render.'],
+['Irredimível','#c4162a','Psicopata por muito tempo sem nenhuma ação não violenta. Permanente.','Sem forma passiva de aumentar o Foco.','Atira sem aviso; não dá para se render.']];
+document.getElementById('pl').innerHTML=PF.map((p,i)=>`<div style="background:${p[1]};height:${36+i*16}px">${esc(p[0])}</div>`).join('');
+document.getElementById('pp').innerHTML=PF.map(p=>`<div class="prof" style="border-color:${p[1]}"><h4>${esc(p[0])}</h4><dl><div><dt>O que leva até aqui</dt><dd>${esc(p[2])}</dd></div><div><dt>Foco</dt><dd>${esc(p[3])}</dd></div><div><dt>Polícia</dt><dd>${esc(p[4])}</dd></div></dl></div>`).join('');
+
+/* ---------- Armas ---------- */
+const WB=[['Pistola','Klose K17','Glock 17 / SIG P320','Pente de 17: resolve briga de rua sem recarregar.','Girardi ES9'],
+['Revólver','Little Morgan','Revólver Morgan','Cada tiro bate mais forte que pistola.','Hawk; Laird 350'],
+['Submetralhadora','Killtelligence SM-69','MP5','Rápida e controlável em lugar fechado.',''],
+['Escopeta','Moreland 850','Remington 870','Segundo tiro sem a pausa da cano duplo.','Cano duplo'],
+['Fuzil','Duke 556','Carabina M4','Média distância, de dentro do carro e contra grupo.','Carbine Rifle (30 balas, 7 encaixes)'],
+['Precisão','Hunting Rifle','Remington 700','Luneta à distância, sem levar tiro de volta.','Marksman Rifle'],
+['Metralhadora','Combat MG','Uso geral','Fogo contínuo contra grupos.',''],
+['Pesada','Grenade Launcher','Milkor MGL','Dano em área.','RPG contra veículos'],
+['Arremesso','Molotov','Incendiária','Deixa a área pegando fogo.','Granada'],
+['Corpo a corpo','Baseball Bat','Taco','Sem munição e sem barulho.','Faca; martelo']];
+document.getElementById('wb').innerHTML=WB.map(w=>`<div class="wcard"><div class="k">${esc(w[0])} · inspirada em ${esc(w[2])}</div><h4>${esc(w[1])}</h4><p>${esc(w[3])}</p>${w[4]?`<p class="alt">Alternativa: ${esc(w[4])}</p>`:''}</div>`).join('');
+document.getElementById('wbuy').innerHTML=[['Klose K17','Resolve quase toda briga do começo.'],['Duke 556','Se só der para uma arma, é esta.'],['Moreland 850','Porta e escada. Tem uma grátis no Kingpin Bowling (aba Mapa).'],['Killtelligence SM-69','Interiores e veículos.'],['Baseball Bat','Sem munição, sem barulho.']].map((b,i)=>`<li><strong>${i+1}. ${esc(b[0])}</strong><em>${esc(b[1])}</em></li>`).join('');
+document.getElementById('wk').innerHTML=[['Profissional (sem mortes)','Carbine Rifle e Klose K17 com silenciador, taco'],['Para tudo','Duke 556, Klose K17, Hunting Rifle, lança-granadas, taco'],['Assalto a banco','Combat MG, Girardi ES9, granada, taco'],['Contra a polícia','Duke 556, Klose K17, Marksman Rifle, RPG'],['Perseguição','SM-69, Hawk, RPG'],['Lugar fechado','SM-69, Klose K17, Molotov, taco']].map(k=>`<div class="loc" style="grid-template-columns:1fr"><div><strong>${esc(k[0])}</strong><p>${esc(k[1])}</p></div></div>`).join('');
+
+/* ---------- Mapa ---------- */
+const TYPES={cofre:['Cofre','#ffb347','Cofres'],arma:['Arma única','#ff3d7f','Armas únicas'],carro:['Carro','#19c3bc','Carros'],loja:['Loja','#97b4b8','Lojas']};
+const L=[
+['Port Gellhorn','cofre','Stash House','Gellhorn Ave. Entre pela porta lateral do lado sul; o cofre fica logo depois da cozinha.'],
+['Port Gellhorn','cofre','Kingpin Bowling','Boliche abandonado perto da US-9. Escritório nos fundos, atrás da porta de depósito, ou pela escada do lado leste.'],
+['Port Gellhorn','arma','Gutterball Moreland 850','Escopeta grátis jogada no Kingpin Bowling, no caminho para o cofre.'],
+['Port Gellhorn','cofre','Brooks Boatworks (escritório)','2º andar da peixaria, ao norte. Entre pela janela subindo a escada externa do lado nordeste. Operação da Kolt: guardas armados.'],
+['Port Gellhorn','cofre','Brooks Boatworks (galpão)','Escritório no andar de cima do galpão principal. Kolt: guardas armados.'],
+['Port Gellhorn','cofre','La Cascara Motel','Na praia, último andar, lado noroeste. Leve sticky bombs. Kolt: guardas armados.'],
+['Port Gellhorn','cofre','June Warehouse','Galpão em Port Gellhorn.'],
+['Port Gellhorn','carro',"Canis Crawler '82",'Carro da lista do Moses na região.'],
+['Port Gellhorn','carro',"Annis Hellion '95",'Carro da lista do Moses na região.'],
+['Port Gellhorn','carro','Declasse Yosemite 1500','Carro da lista do Moses na região.'],
+['Port Gellhorn','carro','Vapid Firebug Dominator','Carro especial (standout) na região, segundo a IGN.'],
+['Port Gellhorn','carro','Karin Busted Cheater Rebel','Carro especial (standout) na região, segundo a IGN.'],
+['Port Gellhorn','carro','Vapid Smuggler Caracara','Carro especial (standout) na região, segundo a IGN.'],
+['Port Gellhorn','carro','Vapid Truth & Justice Caracara','Carro especial (standout) na região, segundo a IGN.'],
+['Port Gellhorn','carro','Bravado Circles of Hell Youga','Carro especial (standout) na região, segundo a IGN.'],
+['Port Gellhorn','carro','Declasse Fruit Outlet Walton','Carro especial (standout) na região, segundo a IGN.'],
+['Port Gellhorn','carro','Walter Ghost Cruiser','Carro especial (standout) na região, segundo a IGN.'],
+['Port Gellhorn','loja','Gellhorn Outfitters','Ammu-Nation da cidade, com armário de armas.'],
+['Port Gellhorn','loja','Estande de tiro','Desafios com recompensas de armas. Também há um em Balsero.'],
+['Frogswater','cofre','Walker Farm','SR-32, entre Ambrosia e Port Gellhorn. Junto dos computadores na entrada norte; abertura na cerca do lado leste.'],
+['Grassrivers e Hamlet','arma',"Hunter's Laird 350",'Estrada perto da rodovia a oeste de Hamlet: ouça um tiro, ajude os caçadores e leve o Todd ao hospital.'],
+['Grassrivers e Hamlet','arma',"Kingfisher's Laird 350",'Motel abandonado ao sul de Hamlet. Siga os gritos, cuide do tigre e procure a maleta no quarto.'],
+['Grassrivers e Hamlet','arma','Marabunta Grande Hobo Shotgun','Galpão industrial ao sul de Hamlet, perto da rodovia. Veja todos os cômodos.'],
+['Grassrivers e Hamlet','arma','Kingfisher W22','Kingfisher Compound, de barco. Prédio mais perto da água, caixa na mesa. Ligado a uma fala do Donnie; pode já ter passado.'],
+['Permit Keys','arma','Assassin Nipper .38','Navio abandonado na ponta sul da ilha sudeste. Vá de barco ou jet ski.'],
+['Permit Keys','arma',"Smuggler's Gorse 425",'Barco de contrabandista na costa da ilha mais ao norte.'],
+['Vice-Dale County (sul)','arma','Type 9 SMG','Galpão: no chão, logo à direita da sala principal.'],
+['Vice-Dale County (sul)','arma','Duke 556','Mesmo galpão: perto dos corpos.'],
+['Vice-Dale County (sul)','arma','Kalinga 50','Mesmo galpão: na mesa de um dos escritórios.'],
+['Key Lento','arma',"Donnie's H&L .38",'Porta-malas do carro na missão Don Gone.'],
+['Port Galahad','carro','Hermes em contêiner','Relato de jogador: num contêiner nas docas; precisa de empilhadeira telescópica. Não confirmado.'],
+['Leonard County','arma','KZ-59 do Pilot Pete','Recompensa da missão Passing the Torch, no Capítulo 4.']];
+store['loc:Key Lento|Donnie\'s H&L .38']=store['loc:Key Lento|Donnie\'s H&L .38']??true;save();
+let mt='todos';const mf=document.getElementById('mf'),ml=document.getElementById('ml'),mp=document.getElementById('mp');
+const lk=l=>'loc:'+l[0]+'|'+l[2];
+const renderMap=()=>{const r=L.filter(l=>mt==='todos'||l[1]===mt);const regs=[...new Set(r.map(l=>l[0]))];
+ml.innerHTML=regs.map(g=>{const items=r.filter(l=>l[0]===g);return `<div class="region"><h3>${esc(g)}</h3><span>${items.filter(l=>has(lk(l))).length}/${items.length}</span></div>`+items.map(l=>`<div class="loc"><div><span class="t" style="background:${TYPES[l[1]][1]};color:#0b1d22">${TYPES[l[1]][0]}</span><strong>${esc(l[2])}</strong><p>${esc(l[3])}</p></div><button class="tick" data-k="${esc(lk(l))}" aria-pressed="${has(lk(l))}">Feito</button></div>`).join('')}).join('');
+mp.innerHTML=Object.entries(TYPES).map(([k,v])=>{const it=L.filter(l=>l[1]===k);return `<div><b>${it.filter(l=>has(lk(l))).length}/${it.length}</b><span class="sub">${v[2]}</span></div>`}).join('')};
+mf.innerHTML=[['todos','Tudo'],['cofre','Cofres'],['arma','Armas'],['carro','Carros'],['loja','Lojas']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===mt}">${n}</button>`).join('');
+mf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mt=b.dataset.k;for(const x of mf.children)x.setAttribute('aria-pressed',x===b);renderMap()});
+ml.addEventListener('click',e=>{const b=e.target.closest('.tick');if(!b)return;toggle(b.dataset.k);renderMap()});
+renderMap();
+
+
+/* ---------- Cenas de pôr do sol (originais) ---------- */
+const SKY={carros:['#3b1a5c','#b2367d','#ff6f59','#ffc46b'],tunagem:['#0d0b2e','#3a1d6e','#c2318f','#ff6fa8'],perfis:['#2a0d24','#7a1f3d','#e2463f','#ff9a4d'],armas:['#3a1206','#a8341a','#ff7a2f','#ffd36b'],mapa:['#1f5f86','#3cb4c4','#ffb38a','#ffe1a8']};
+const scene=(id,c)=>`<svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="s${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset=".78" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient><linearGradient id="u${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient><clipPath id="c${id}"><circle cx="262" cy="140" r="58"/></clipPath></defs>
+<rect width="400" height="200" fill="url(#s${id})"/>
+<g fill="#fff" opacity=".7"><circle cx="40" cy="22" r="1"/><circle cx="90" cy="40" r="1.2"/><circle cx="150" cy="18" r=".9"/><circle cx="330" cy="30" r="1.1"/><circle cx="370" cy="14" r=".8"/></g>
+<g clip-path="url(#c${id})"><rect x="200" y="80" width="130" height="70" fill="url(#u${id})"/><g fill="${c[1]}"><rect x="200" y="120" width="130" height="3"/><rect x="200" y="129" width="130" height="4"/><rect x="200" y="139" width="130" height="5"/></g></g>
+<g fill="#1c0b2b" opacity=".92"><rect x="10" y="112" width="16" height="38"/><rect x="28" y="98" width="20" height="52"/><rect x="50" y="118" width="14" height="32"/><rect x="66" y="104" width="12" height="46"/><rect x="80" y="122" width="22" height="28"/><rect x="34" y="92" width="8" height="8"/></g>
+<rect y="150" width="400" height="50" fill="#123f4d"/>
+<g fill="#ffd9a8" opacity=".5"><rect x="226" y="156" width="72" height="2"/><rect x="238" y="164" width="48" height="2"/><rect x="250" y="172" width="24" height="2"/></g>
+<g fill="#1a0a24"><use href="#palm" x="300" y="34" width="96" height="166"/><use href="#palm" x="352" y="70" width="64" height="130"/><use href="#palm" x="0" y="58" width="80" height="142" transform="translate(60,0) scale(-1,1)"/></g></svg>`;
+for(const h of document.querySelectorAll('.hero')){h.innerHTML=scene(h.dataset.h,SKY[h.dataset.h])+`<div class="ht"><div class="kick">Guia Leonida</div><h2>${esc(h.dataset.t)}</h2><p>${esc(h.dataset.s)}</p></div>`}
+/* ---------- Botão de instalar ---------- */
+{const box=document.getElementById('inst'),btn=document.getElementById('instBtn'),txt=document.getElementById('instTxt');let ev=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let dismissed=false;try{dismissed=localStorage.getItem('leo-inst-x')==='1'}catch(e){}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!standalone&&!dismissed)box.classList.add('show')});
+btn.addEventListener('click',async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;box.classList.remove('show')}else{box.classList.remove('show')}});
+document.getElementById('instX').addEventListener('click',()=>{box.classList.remove('show');try{localStorage.setItem('leo-inst-x','1')}catch(e){}});
+addEventListener('appinstalled',()=>box.classList.remove('show'));
+if(!standalone&&!dismissed&&/iphone|ipad|ipod/i.test(navigator.userAgent)){txt.textContent='No Safari: toque em Compartilhar e depois em "Adicionar à Tela de Início".';btn.textContent='Ok';box.classList.add('show')}}
+/* ---------- App instalável ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+idbGet().then(o=>{if(o)return;return fetch('leonida-imagens.json').then(r=>r.ok?r.json():null).then(async j=>{if(!j)return;let ok=true;try{ok=await idbSet(j)}catch(_){ok=false}setIM(j,ok)})}).catch(()=>{});
+
+/* ---------- Abas ---------- */
+const TABS=['carros','tunagem','perfis','armas','mapa'],tb=document.getElementById('tabbar');
+const show=()=>{const h=(location.hash||'#carros').slice(1);const t=TABS.includes(h)?h:'carros';
+for(const id of TABS)document.getElementById(id).hidden=id!==t;for(const a of tb.children)a.setAttribute('aria-current',a.dataset.t===t);window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
